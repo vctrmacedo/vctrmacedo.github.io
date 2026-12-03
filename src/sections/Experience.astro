@@ -1,0 +1,48 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { experience, earlierCareer, education, certifications } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section id="experience" class="wrap py-28">
+  <p class="kicker" data-reveal>03 · {t.nav.experience}</p>
+  <h2 class="title mt-4" data-reveal>{t.experienceTitle}</h2>
+
+  <div class="relative mt-14" data-flow>
+    <div class="absolute inset-y-0 left-[5px] w-px bg-line"></div>
+    <div class="absolute inset-y-0 left-[5px] w-px origin-top bg-accent" data-flow-line></div>
+    <ol class="space-y-8">
+      {experience.map((job) => (
+        <li class="relative pl-10" data-flow-item>
+          <span class="absolute left-0 top-8 size-[11px] rounded-full border border-accent bg-bg" data-flow-dot></span>
+          <div data-reveal>
+            <article class="card p-6 md:p-8" data-flow-card>
+              <p class="font-mono text-xs text-muted">{job.period[lang]}</p>
+              <h3 class="mt-2 text-2xl font-medium">{job.role[lang]} {job.company && <span class="text-accent">@ {job.company}</span>}</h3>
+              <ul class="mt-4 list-disc space-y-2 pl-5 text-muted marker:text-accent">
+                {job.points[lang].map((p) => <li>{p}</li>)}
+              </ul>
+              {job.stack.length > 0 && <ul class="mt-5 flex flex-wrap gap-2">{job.stack.map((s) => <li class="chip">{s}</li>)}</ul>}
+            </article>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <p class="mt-8 max-w-2xl pl-10 text-sm text-muted" data-reveal>{earlierCareer[lang]}</p>
+
+  <div class="mt-16 grid gap-4 md:grid-cols-2">
+    <div class="card p-6" data-reveal>
+      <p class="kicker">{t.education}</p>
+      <h3 class="mt-3 text-xl font-medium">{education.school}</h3>
+      <p class="mt-2 text-muted">{education.course[lang]}</p>
+      <p class="mt-2 font-mono text-xs text-muted">{education.period}</p>
+    </div>
+    <div class="card p-6" data-reveal>
+      <p class="kicker">{t.certifications}</p>
+      <ul class="mt-3 space-y-2 text-muted">{certifications.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </div>
+</section>

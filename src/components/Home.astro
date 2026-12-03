@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from '../sections/Hero.astro';
+import About from '../sections/About.astro';
+import Stack from '../sections/Stack.astro';
+import Experience from '../sections/Experience.astro';
+import Projects from '../sections/Projects.astro';
+import Contact from '../sections/Contact.astro';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang}>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-bg">{ui[lang].skip}</a>
+  <Header lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <About lang={lang} />
+    <Stack lang={lang} />
+    <Experience lang={lang} />
+    <Projects lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <div class="cursor-glow" aria-hidden="true" data-glow></div>
+  <div class="cursor-lock" aria-hidden="true" data-lock><i></i><i></i><i></i><i></i></div>
+</Base>
+
+<script>
+  import '../scripts/motion';
+</script>

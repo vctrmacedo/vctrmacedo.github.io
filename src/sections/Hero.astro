@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/victor.jpg';
+import { ui, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const [first, last] = profile.name.split(' ');
+
+// Diagrama: a foto é um processador. Os dados entram pelas trilhas e saem por cima.
+// As trilhas são espelhadas (esquerda/direita), sem simetria de rotação.
+const nodes = [
+  { label: 'processing', pos: 'inset-x-0 top-[5%] mx-auto w-fit', path: 'M250 116 V25' },
+  { label: 'back-end', pos: 'left-0 top-[20%]', path: 'M60 100 V160 L90 190 H116' },
+  { label: 'ai agents', pos: 'right-0 top-[20%]', path: 'M440 100 V160 L410 190 H384' },
+  { label: 'cloud', pos: 'left-0 top-[80%]', path: 'M60 400 V340 L90 310 H116' },
+  { label: 'data', pos: 'right-0 top-[80%]', path: 'M440 400 V340 L410 310 H384' },
+  { label: 'front-end', pos: 'inset-x-0 top-[95%] mx-auto w-fit', path: 'M250 475 V384' },
+];
+
+const pins = [160, 190, 220, 250, 280, 310, 340].flatMap((p) => [
+  `M${p} 128 V116`, `M${p} 372 V384`, `M128 ${p} H116`, `M372 ${p} H384`,
+]);
+---
+<section id="home" class="wrap grid min-h-svh items-center gap-12 pt-28 pb-16 lg:grid-cols-[1.15fr_1fr]">
+  <div>
+    <p class="kicker" data-intro>{t.location}</p>
+    <h1 class="mt-5 text-[clamp(3.5rem,11vw,8rem)] font-semibold leading-[0.95]" aria-label={profile.name} data-name data-intro>
+      <span class="block" aria-hidden="true">{first}</span>
+      <span class="block" aria-hidden="true">{last}<span class="text-accent">.</span></span>
+    </h1>
+    <p class="mt-6 font-mono text-sm text-fg" data-intro>Software Engineer <span class="text-accent">/</span> Data Engineer <span class="text-accent">/</span> AI Engineer</p>
+    <p class="mt-4 max-w-md text-lg text-muted" data-intro>{t.tagline}</p>
+    <div class="mt-8 flex flex-wrap gap-3" data-intro>
+      <a class="btn btn-primary" href="#projects" data-magnetic>{t.seeProjects}</a>
+      <a class="btn" href="#contact" data-magnetic>{t.getInTouch}</a>
+    </div>
+  </div>
+
+  <div class="relative mx-auto aspect-square w-full max-w-[30rem]" data-intro data-diagram>
+    <svg class="absolute inset-0 size-full" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+      {nodes.map((n) => (
+        <g>
+          <path d={n.path} class="stroke-line" stroke-width="1.5" data-wire />
+          <path d={n.path} class="stroke-accent" stroke-width="2.5" stroke-linecap="round" opacity="0" data-pulse />
+        </g>
+      ))}
+      <rect x="128" y="128" width="244" height="244" rx="22" class="fill-surface stroke-line" stroke-width="1.5" />
+      {pins.map((d) => (
+        <g stroke-width="4">
+          <path d={d} class="stroke-line" />
+          <path d={d} class="stroke-accent" opacity="0" data-pin />
+        </g>
+      ))}
+    </svg>
+    <div class="group absolute inset-[28%] overflow-hidden rounded-xl border border-accent/50 shadow-[0_0_80px_-20px_var(--color-accent)] transition-[box-shadow,border-color] duration-500 hover:border-accent hover:shadow-[0_0_50px_0_color-mix(in_srgb,var(--color-accent)_55%,transparent),0_0_140px_10px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]">
+      <Image src={photo} alt={t.portraitAlt} width={400} height={400} loading="eager" class="size-full object-cover brightness-105 transition duration-500 group-hover:scale-105 group-hover:brightness-115 group-hover:saturate-110" />
+      <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-accent opacity-0 shadow-[0_0_14px_3px_var(--color-accent)]" aria-hidden="true" data-scan></span>
+    </div>
+    {nodes.map((n) => (
+      <span class:list={['absolute -mt-[17px] whitespace-nowrap rounded-md border border-line bg-surface px-3 py-2 font-mono text-xs', n.pos]} data-node>
+        <span class="mr-2 inline-block size-1.5 bg-accent align-middle"></span>{n.label}
+      </span>
+    ))}
+  </div>
+</section>

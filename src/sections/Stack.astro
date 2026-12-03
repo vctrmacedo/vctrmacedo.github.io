@@ -1,0 +1,107 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { skills, projects, experience } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const aliases: Record<string, string> = { 'Vue 3': 'Vue.js', '.NET 9': '.NET' };
+const normalize = (names: string[]) => names.map((n) => aliases[n] ?? n);
+
+// Onde cada tecnologia aparece: projetos e experiências.
+const sources = [
+  ...projects.map((p) => ({ name: p.title[lang], kind: t.nav.projects, href: '#projects', techs: normalize([...p.stack, ...(p.tags ?? [])]) })),
+  ...experience.map((e) => ({
+    name: e.company ? `${e.role[lang]} · ${e.company}` : e.role[lang],
+    kind: t.nav.experience, href: '#experience', techs: normalize([...e.stack, ...(e.tags ?? [])]),
+  })),
+];
+
+const modules = skills.map((s) => ({
+  title: s.group[lang],
+  summary: s.summary[lang],
+  items: s.items.map((item) => {
+    const key = typeof item === 'string' ? item : item.pt;
+    return { key, label: typeof item === 'string' ? item : item[lang] };
+  }),
+}));
+const details = modules.flatMap((m) =>
+  m.items.map((i) => ({ ...i, module: m.title, summary: m.summary, usedIn: sources.filter((s) => s.techs.includes(i.key)) })),
+);
+const rows = [modules.slice(0, 4), modules.slice(4)];
+---
+<section id="stack" class="wrap py-28" data-stack>
+  <p class="kicker" data-reveal>02 · {t.nav.stack}</p>
+  <h2 class="title mt-4" data-reveal>{t.stackTitle}</h2>
+  <p class="mt-4 text-muted" data-reveal>{t.stackHint}</p>
+
+  <div class="mt-12 flex flex-col">
+    {rows.map((row, r) => (
+      <ul class:list={['grid gap-4 sm:grid-cols-2 lg:grid-cols-4', r === 0 ? 'order-1' : 'order-3 max-lg:mt-4']}>
+        {row.map((m) => (
+          <li class="flex flex-col" data-reveal>
+            {r === 1 && <span class="trace max-lg:hidden" aria-hidden="true"></span>}
+            <div class="module card grow p-5" data-module>
+              <h3 class="text-base font-medium">{m.title}</h3>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                {m.items.map((i) => (
+                  <li><button type="button" class="chip tech" aria-pressed="false" data-tech={i.key}>{i.label}</button></li>
+                ))}
+              </ul>
+            </div>
+            {r === 0 && <span class="trace max-lg:hidden" aria-hidden="true"></span>}
+          </li>
+        ))}
+      </ul>
+    ))}
+
+    <div class="order-4 z-10 rounded-xl border border-accent/50 bg-surface p-4 max-lg:sticky max-lg:bottom-3 max-lg:mt-4 max-lg:max-h-40 max-lg:overflow-y-auto max-lg:shadow-2xl lg:order-2 lg:min-h-28" aria-live="polite" data-lenis-prevent>
+      <p class="font-mono text-xs text-muted" data-empty>&gt; {t.stackEmpty}</p>
+      {details.map((d) => (
+        <div hidden data-usage={d.key}>
+          <p class="font-mono text-xs text-accent">&gt; {d.label} · {d.module}</p>
+          <p class="mt-2 text-sm">{d.summary}</p>
+          {d.usedIn.length > 0 && (
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {d.usedIn.map((s) => (
+                <li><a class="chip block text-fg hover:border-accent" href={s.href}><span class="text-muted">{s.kind}:</span> {s.name}</a></li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech { cursor: pointer; color: var(--color-fg); border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line)); }
+  .tech:hover { border-color: var(--color-accent); }
+  .tech[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
+  .module { position: relative; }
+  /* Trilha que liga cada módulo ao barramento central, com um pulso de dados */
+  .trace { position: relative; display: block; width: 1px; height: 2rem; margin-inline: auto; overflow: hidden; background: var(--color-line); }
+  .trace::after { content: ''; position: absolute; inset-inline: 0; height: 40%; background: var(--color-accent); transform: translateY(-110%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .trace::after { animation: flow 2.4s linear infinite; }
+  }
+  @keyframes flow { to { transform: translateY(260%); } }
+</style>
+
+<script>
+  const section = document.querySelector('[data-stack]')!;
+  const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-tech]'));
+  const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-usage]'));
+  const empty = section.querySelector<HTMLElement>('[data-empty]')!;
+  let selected = '';
+
+  section.addEventListener('click', (e) => {
+    const button = (e.target as Element).closest<HTMLButtonElement>('[data-tech]');
+    if (!button) return;
+    selected = selected === button.dataset.tech ? '' : button.dataset.tech!;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tech === selected)));
+    panels.forEach((p) => (p.hidden = p.dataset.usage !== selected));
+    empty.hidden = selected !== '';
+    section.querySelectorAll('[data-module]').forEach((m) => m.classList.toggle('is-lit', !!m.querySelector('[aria-pressed="true"]')));
+  });
+</script>

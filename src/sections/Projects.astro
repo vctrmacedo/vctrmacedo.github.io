@@ -1,0 +1,39 @@
+---
+import Links from '../components/Links.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { projects, profile } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section id="projects" class="overflow-hidden py-28" data-projects>
+  <div class="wrap text-center">
+    <div class="flex items-center justify-center gap-4">
+      <p class="kicker">04 · {t.nav.projects}</p>
+      {profile.github && <a class="chip hover:text-fg" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
+    </div>
+    <h2 class="title mx-auto mt-3">{t.projectsTitle}</h2>
+  </div>
+  <div class="wrap mt-8" data-viewport>
+    <ul class="relative flex flex-col gap-5" data-track>
+      {projects.map((p, i) => (
+        <li class="card flex shrink-0 flex-col p-7 md:p-8" data-project>
+          <div class="flex items-center justify-between font-mono text-xs text-muted">
+            <span class="text-accent">{String(i + 1).padStart(2, '0')}</span>
+            {p.pending && <span class="chip">{t.pending}</span>}
+          </div>
+          <h3 class="mt-6 text-3xl font-medium">{p.title[lang]}</h3>
+          <p class="mt-4 text-muted">{p.description[lang]}</p>
+          {p.highlight && <p class="mt-4 font-mono text-xs text-accent">{p.highlight[lang]}</p>}
+          <ul class="mt-6 flex flex-wrap gap-2">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+          <div class="mt-auto flex flex-wrap gap-3 pt-6 text-sm">
+            {p.privateCode
+              ? <span class="btn text-muted">{t.privateCode}</span>
+              : p.repo && <Links href={p.repo} label={t.repo} soon={t.soon} />}
+            {p.live && <Links href={p.live} label={t.live} soon={t.soon} />}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

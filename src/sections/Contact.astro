@@ -1,0 +1,33 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const channels = [
+  { name: 'E-mail', value: profile.email, href: `mailto:${profile.email}` },
+  { name: 'LinkedIn', value: 'in/vctrmacedo', href: profile.linkedin },
+  { name: 'GitHub', value: profile.github.replace('https://', '') || t.soon, href: profile.github },
+];
+---
+<section id="contact" class="wrap flex min-h-svh flex-col justify-center py-28">
+  <p class="kicker" data-reveal>05 · {t.nav.contact}</p>
+  <h2 class="mt-4 max-w-[12ch] text-[clamp(2.75rem,8vw,6rem)] font-semibold leading-none" data-reveal>{t.contactTitle}</h2>
+  <p class="mt-6 text-lg text-muted" data-reveal>{t.contactText}</p>
+  <ul class="mt-12 border-t border-line">
+    {channels.map((c) => {
+      const Tag = c.href ? 'a' : 'div';
+      const external = c.href.startsWith('http');
+      return (
+        <li class="border-b border-line" data-reveal>
+          <Tag href={c.href || undefined} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
+            class:list={['group flex flex-wrap items-center justify-between gap-2 py-6', c.href ? 'hover:text-accent' : 'opacity-50']}>
+            <span class="font-display text-2xl">{c.name}</span>
+            <span class="break-all font-mono text-sm text-muted group-hover:text-accent">{c.value}{c.href && ' ↗'}</span>
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="mt-12 font-mono text-xs text-muted">© {new Date().getFullYear()} {profile.name}</p>
+</section>

@@ -1,0 +1,21 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const tabs = Object.entries(t.nav);
+---
+<header class="fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/80 backdrop-blur">
+  <div class="wrap flex h-16 items-center justify-between gap-3 max-sm:w-[calc(100%-1rem)] max-sm:gap-1">
+    <a href="#home" class="font-display text-lg font-semibold max-md:hidden">VM<span class="text-accent">.</span></a>
+    <nav class="min-w-0 overflow-x-auto [scrollbar-width:none]">
+      <ul class="relative flex w-max gap-1 p-1 text-sm max-sm:gap-0 max-sm:text-xs">
+        {tabs.map(([id, label]) => (
+          <li><a class="tab block whitespace-nowrap rounded-full px-3 py-1.5 text-muted max-sm:px-1.5 hover:text-fg" href={`#${id}`} data-tab={id}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="chip shrink-0 hover:text-fg" href={t.switchHref} aria-label={t.switchLabel}>{t.switchText}</a>
+  </div>
+  <div class="h-px origin-left scale-x-0 bg-accent" data-progress></div>
+</header>

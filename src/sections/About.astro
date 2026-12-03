@@ -1,0 +1,14 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section id="about" class="wrap py-28">
+  <p class="kicker" data-reveal>01 · {t.nav.about}</p>
+  <h2 class="title mt-4" data-reveal>{t.aboutTitle}</h2>
+  <div class="mt-10 grid gap-6 text-lg text-muted md:grid-cols-2">
+    {t.about.map((p) => <p data-reveal>{p}</p>)}
+  </div>
+  <p class="mt-6 font-mono text-sm text-muted" data-reveal>{t.languages}: <span class="text-fg">{t.english}</span></p>
+</section>
