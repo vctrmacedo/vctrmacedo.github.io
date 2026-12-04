@@ -1,6 +1,7 @@
 ---
 import { ui, type Lang } from '../i18n/ui';
 import { skills, projects, experience } from '../data/profile';
+import { techDescriptions } from '../data/techs';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
@@ -31,7 +32,7 @@ const details = modules.flatMap((m) =>
 const rows = [modules.slice(0, 4), modules.slice(4)];
 ---
 <section id="stack" class="wrap py-28" data-stack>
-  <p class="kicker" data-reveal>02 · {t.nav.stack}</p>
+  <p class="kicker" data-reveal>03 · {t.nav.stack}</p>
   <h2 class="title mt-4" data-reveal>{t.stackTitle}</h2>
   <p class="mt-4 text-muted" data-reveal>{t.stackHint}</p>
 
@@ -55,12 +56,12 @@ const rows = [modules.slice(0, 4), modules.slice(4)];
       </ul>
     ))}
 
-    <div class="order-4 z-10 rounded-xl border border-accent/50 bg-surface p-4 max-lg:sticky max-lg:bottom-3 max-lg:mt-4 max-lg:max-h-40 max-lg:overflow-y-auto max-lg:shadow-2xl lg:order-2 lg:min-h-28" aria-live="polite" data-lenis-prevent>
+    <div class="order-4 z-10 rounded-xl border border-accent/50 bg-surface p-4 max-lg:sticky max-lg:bottom-3 max-lg:mt-4 max-lg:max-h-52 max-lg:overflow-y-auto max-lg:shadow-2xl lg:order-2 lg:min-h-28" aria-live="polite" data-lenis-prevent>
       <p class="font-mono text-xs text-muted" data-empty>&gt; {t.stackEmpty}</p>
       {details.map((d) => (
         <div hidden data-usage={d.key}>
           <p class="font-mono text-xs text-accent">&gt; {d.label} · {d.module}</p>
-          <p class="mt-2 text-sm">{d.summary}</p>
+          <p class="mt-2 text-sm" data-about>{techDescriptions[d.key]?.[lang] ?? d.summary}</p>
           {d.usedIn.length > 0 && (
             <ul class="mt-3 flex flex-wrap gap-2">
               {d.usedIn.map((s) => (

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Hero from '../sections/Hero.astro';
+import Results from '../sections/Results.astro';
 import About from '../sections/About.astro';
 import Stack from '../sections/Stack.astro';
 import Experience from '../sections/Experience.astro';
@@ -16,6 +17,7 @@ const { lang } = Astro.props;
   <Header lang={lang} />
   <main id="main">
     <Hero lang={lang} />
+    <Results lang={lang} />
     <About lang={lang} />
     <Stack lang={lang} />
     <Experience lang={lang} />

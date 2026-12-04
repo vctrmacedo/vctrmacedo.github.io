@@ -1,0 +1,39 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { metrics, cases } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section id="results" class="wrap py-28">
+  <p class="kicker" data-reveal>01 · {t.nav.results}</p>
+  <h2 class="title mt-4" data-reveal>{t.resultsTitle}</h2>
+
+  <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {metrics.map((m) => (
+      <li data-reveal>
+        <div class="card h-full p-6">
+          <p class="font-display text-3xl font-semibold text-accent">{m.value[lang]}</p>
+          <p class="mt-3 text-sm text-muted">{m.label[lang]}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <ul class="mt-4 grid gap-4 md:grid-cols-2">
+    {cases.map((c) => (
+      <li data-reveal>
+        <article class="card h-full p-6 md:p-8">
+          <p class="font-mono text-xs text-muted">{c.context[lang]}</p>
+          <h3 class="mt-2 text-2xl font-medium">{c.title[lang]}</h3>
+          <dl class="mt-5 space-y-4">
+            <div><dt class="kicker">{t.problem}</dt><dd class="mt-1 text-muted">{c.problem[lang]}</dd></div>
+            <div><dt class="kicker">{t.solution}</dt><dd class="mt-1 text-muted">{c.solution[lang]}</dd></div>
+            <div><dt class="kicker">{t.result}</dt><dd class="mt-1 font-medium">{c.result[lang]}</dd></div>
+          </dl>
+          {c.link && <a class="btn mt-6 text-sm" href={c.link.href} target="_blank" rel="noopener noreferrer">{c.link.label[lang]} <span aria-hidden="true">↗</span></a>}
+        </article>
+      </li>
+    ))}
+  </ul>
+</section>

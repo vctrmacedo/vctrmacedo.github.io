@@ -3,11 +3,16 @@ import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import photo from '../assets/victor.jpg';
 import { ui, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
+const url = (path: string) => new URL(path, Astro.site).href;
+const canonical = url(lang === 'pt' ? '/' : '/en/');
+const share = await getImage({ src: photo, format: 'jpg' });
 ---
 <!doctype html>
 <html lang={t.htmlLang}>
@@ -20,8 +25,12 @@ const t = ui[lang];
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:type" content="website" />
-    <link rel="alternate" hreflang="pt-BR" href="/" />
-    <link rel="alternate" hreflang="en" href="/en/" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={url(share.src)} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pt-BR" href={url('/')} />
+    <link rel="alternate" hreflang="en" href={url('/en/')} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
