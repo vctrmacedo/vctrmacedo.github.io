@@ -5,7 +5,7 @@ const { lang } = Astro.props;
 const t = ui[lang];
 ---
 <section id="about" class="wrap py-28">
-  <p class="kicker" data-reveal>02 · {t.nav.about}</p>
+  <p class="kicker" data-reveal>01 · {t.nav.about}</p>
   <h2 class="title mt-4" data-reveal>{t.aboutTitle}</h2>
   <div class="mt-10 grid gap-6 text-lg text-muted md:grid-cols-2">
     {t.about.map((p) => <p data-reveal>{p}</p>)}

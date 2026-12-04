@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from '../components/ArrowIcon.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { profile } from '../data/profile';
 interface Props { lang: Lang }
@@ -23,7 +24,7 @@ const channels = [
           <Tag href={c.href || undefined} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
             class:list={['group flex flex-wrap items-center justify-between gap-2 py-6', c.href ? 'hover:text-accent' : 'opacity-50']}>
             <span class="font-display text-2xl">{c.name}</span>
-            <span class="break-all font-mono text-sm text-muted group-hover:text-accent">{c.value}{c.href && ' ↗'}</span>
+            <span class="break-all font-mono text-sm text-muted group-hover:text-accent">{c.value}{c.href && <> <ArrowIcon /></>}</span>
           </Tag>
         </li>
       );

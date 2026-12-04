@@ -1,7 +1,8 @@
 ---
+import ArrowIcon from './ArrowIcon.astro';
 interface Props { href: string; label: string; soon: string }
 const { href, label, soon } = Astro.props;
 ---
 {href
-  ? <a class="btn" href={href} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a>
+  ? <a class="btn" href={href} target="_blank" rel="noopener noreferrer">{label} <ArrowIcon /></a>
   : <span class="btn cursor-default opacity-50">{label} · {soon}</span>}

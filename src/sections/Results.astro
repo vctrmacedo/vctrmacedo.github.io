@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from '../components/ArrowIcon.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { metrics, cases } from '../data/profile';
 interface Props { lang: Lang }
@@ -6,7 +7,7 @@ const { lang } = Astro.props;
 const t = ui[lang];
 ---
 <section id="results" class="wrap py-28">
-  <p class="kicker" data-reveal>01 · {t.nav.results}</p>
+  <p class="kicker" data-reveal>02 · {t.nav.results}</p>
   <h2 class="title mt-4" data-reveal>{t.resultsTitle}</h2>
 
   <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -31,7 +32,7 @@ const t = ui[lang];
             <div><dt class="kicker">{t.solution}</dt><dd class="mt-1 text-muted">{c.solution[lang]}</dd></div>
             <div><dt class="kicker">{t.result}</dt><dd class="mt-1 font-medium">{c.result[lang]}</dd></div>
           </dl>
-          {c.link && <a class="btn mt-6 text-sm" href={c.link.href} target="_blank" rel="noopener noreferrer">{c.link.label[lang]} <span aria-hidden="true">↗</span></a>}
+          {c.link && <a class="btn mt-6 text-sm" href={c.link.href} target="_blank" rel="noopener noreferrer">{c.link.label[lang]} <ArrowIcon /></a>}
         </article>
       </li>
     ))}
